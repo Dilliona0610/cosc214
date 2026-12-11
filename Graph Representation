@@ -1,0 +1,12 @@
+public static Map<String, List<String>> buildGraphUVWXYZ(String[][] edges) {
+    Map<String, List<String>> graph = new HashMap<>();
+    for (String node : new String[]{"U", "V", "W", "X", "Y", "Z"}) {
+        graph.put(node, new ArrayList<>());
+    }
+    for (String[] edge : edges) {
+        String u = edge[0], v = edge[1];
+        graph.get(u).add(v);
+        graph.get(v).add(u);
+    }
+    return graph;
+}
