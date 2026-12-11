@@ -1,0 +1,19 @@
+public static void bfs(Map<Integer, List<Integer>> graph, int start) {
+    if (!graph.containsKey(start)) return;
+    Set<Integer> visited = new HashSet<>();
+    Queue<Integer> queue = new LinkedList<>();
+
+    visited.add(start);
+    queue.add(start);
+
+    while (!queue.isEmpty()) {
+        int current = queue.poll();
+        System.out.print(current + " ");
+        for (int neighbor : graph.getOrDefault(current, new ArrayList<>())) {
+            if (!visited.contains(neighbor)) {
+                visited.add(neighbor);
+                queue.add(neighbor);
+            }
+        }
+    }
+}
