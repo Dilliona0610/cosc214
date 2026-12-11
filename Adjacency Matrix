@@ -1,0 +1,11 @@
+public static Map<Integer, List<Integer>> buildGraph(int[][] edges) {
+    Map<Integer, List<Integer>> graph = new HashMap<>();
+    for (int[] edge : edges) {
+        int u = edge[0], v = edge[1];
+        graph.putIfAbsent(u, new ArrayList<>());
+        graph.putIfAbsent(v, new ArrayList<>());
+        graph.get(u).add(v);
+        graph.get(v).add(u);
+    }
+    return graph;
+}
